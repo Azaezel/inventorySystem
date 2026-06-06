@@ -277,11 +277,11 @@ function ShapeBase::throwObject(%this, %itemInst)
 {
    // Throw the given object in the direction the shape is looking.
    // The force value is hardcoded according to the current default
-   // object mass and mission gravity (20m/s^2).
+   // object mass and mission gravity (9.8m/s^2).
 
    %throwForce = %this.getDataBlock().throwForce;
    if (!%throwForce)
-      %throwForce = 20;
+      %throwForce = 9.8;
 
    // Start with the shape's eye vector...
    %eye = %this.getEyeVector();
@@ -295,7 +295,7 @@ function ShapeBase::throwObject(%this, %itemInst)
    %vec = vectorAdd(%vec, vectorScale("0 0 "@%verticalForce, 1 - %dot));
 
    // Add the shape's velocity
-   %vec = vectorAdd(%vec, %this.getVelocity());
+   %vec = vectorAdd(%vec, vectorScale(%this.getVelocity(),1.1));
 
    // Set the object's position and initial velocity
    %pos = getBoxCenter(%this.getWorldBox());
